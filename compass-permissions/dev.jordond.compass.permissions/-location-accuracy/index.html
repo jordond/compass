@@ -93,7 +93,7 @@
   <div class="breadcrumbs"><a href="../../index.html">compass-permissions</a><span class="delimiter">/</span><a href="../index.html">dev.jordond.compass.permissions</a><span class="delimiter">/</span><span class="current">LocationAccuracy</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Location</span><wbr><span><span>Accuracy</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">enum </span><a href="index.html">LocationAccuracy</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">LocationAccuracy</a><span class="token operator">&gt; </span></div><p class="paragraph">Describes how precise the locations the app is allowed to read are.</p><p class="paragraph">This is separate from <a href="../-permission-state/index.html">PermissionState</a> because the two answer different questions. A granted permission says the app may read a location at all, this says how good that location is allowed to be. On both platforms the user can grant the permission while withholding precision, so <a href="../-permission-state/-granted/index.html">PermissionState.Granted</a> on its own does not mean the app holds <a href="-full/index.html">Full</a> accuracy.</p></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="index.html">LocationAccuracy</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-enum/index.html">Enum</a><span class="token operator">&lt;</span><a href="index.html">LocationAccuracy</a><span class="token operator">&gt; </span></div><p class="paragraph">Describes how precise the locations the app is allowed to read are.</p><p class="paragraph">This is separate from <a href="../-permission-state/index.html">PermissionState</a> because the two answer different questions. A granted permission says the app may read a location at all, this says how good that location is allowed to be. On both platforms the user can grant the permission while withholding precision, so <a href="../-permission-state/-granted/index.html">PermissionState.Granted</a> on its own does not mean the app holds <a href="-full/index.html">Full</a> accuracy.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="ENTRY">Entries</button></div>
@@ -148,23 +148,61 @@
         </div>
       </div>
       <div data-togglable="PROPERTY">
-        <h2 class="tableheader">Properties</h2>
-        <div class="table"><a data-name="-1016386738%2FProperties%2F-819869118" anchor-label="entries" id="-1016386738%2FProperties%2F-819869118" data-filterable-set=":compass-permissions/commonMain"></a>
+        <h2 class="tableheader">Companion properties</h2>
+        <div class="table"><a data-name="167442097%2FProperties%2F-819869118" anchor-label="entries" id="167442097%2FProperties%2F-819869118" data-filterable-set=":compass-permissions/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":compass-permissions/commonMain" data-filterable-set=":compass-permissions/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="entries.html"><span><span>entries</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1016386738%2FProperties%2F-819869118"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="167442097%2FProperties%2F-819869118"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="entries.html">entries</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.enums/-enum-entries/index.html">EnumEntries</a><span class="token operator">&lt;</span><a href="index.html">LocationAccuracy</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns a representation of an immutable list of all enum entries, in the order they're declared.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="entries.html">entries</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.enums/-enum-entries/index.html">EnumEntries</a><span class="token operator">&lt;</span><a href="index.html">LocationAccuracy</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns an immutable <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.enums/-enum-entries/index.html">kotlin.enums.EnumEntries</a> list containing the constants of this enum type, in the order they're declared.</p></div></div></div>
                 </div>
               </div>
             </div>
           </div>
-<a data-name="-372974862%2FProperties%2F-819869118" anchor-label="name" id="-372974862%2FProperties%2F-819869118" data-filterable-set=":compass-permissions/commonMain"></a>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Companion functions</h2>
+        <div class="table"><a data-name="-838755215%2FFunctions%2F-819869118" anchor-label="valueOf" id="-838755215%2FFunctions%2F-819869118" data-filterable-set=":compass-permissions/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compass-permissions/commonMain" data-filterable-set=":compass-permissions/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="value-of.html"><span>value</span><wbr><span><span>Of</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-838755215%2FFunctions%2F-819869118"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="value-of.html"><span class="token function">valueOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">LocationAccuracy</a></div><div class="brief "><p class="paragraph">Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1074939139%2FFunctions%2F-819869118" anchor-label="values" id="-1074939139%2FFunctions%2F-819869118" data-filterable-set=":compass-permissions/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":compass-permissions/commonMain" data-filterable-set=":compass-permissions/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="values.html"><span><span>values</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1074939139%2FFunctions%2F-819869118"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="values.html"><span class="token function">values</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="index.html">LocationAccuracy</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns an array containing the constants of this enum type, in the order they're declared.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="-372974862%2FProperties%2F-819869118" anchor-label="name" id="-372974862%2FProperties%2F-819869118" data-filterable-set=":compass-permissions/commonMain"></a>
           <div class="table-row table-row_content" data-filterable-current=":compass-permissions/commonMain" data-filterable-set=":compass-permissions/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -190,40 +228,6 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">val </span><a href="../-permission-state/-denied-forever/index.html#-739389684%2FProperties%2F-819869118">ordinal</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div data-togglable="FUNCTION">
-        <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="1924268302%2FFunctions%2F-819869118" anchor-label="valueOf" id="1924268302%2FFunctions%2F-819869118" data-filterable-set=":compass-permissions/commonMain"></a>
-          <div class="table-row table-row_content" data-filterable-current=":compass-permissions/commonMain" data-filterable-set=":compass-permissions/commonMain">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="value-of.html"><span>value</span><wbr><span><span>Of</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1924268302%2FFunctions%2F-819869118"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="value-of.html"><span class="token function">valueOf</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">value<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="index.html">LocationAccuracy</a></div><div class="brief "><p class="paragraph">Returns the enum constant of this type with the specified name. The string must match exactly an identifier used to declare an enum constant in this type. (Extraneous whitespace characters are not permitted.)</p></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="-1771266406%2FFunctions%2F-819869118" anchor-label="values" id="-1771266406%2FFunctions%2F-819869118" data-filterable-set=":compass-permissions/commonMain"></a>
-          <div class="table-row table-row_content" data-filterable-current=":compass-permissions/commonMain" data-filterable-set=":compass-permissions/commonMain">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="values.html"><span><span>values</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1771266406%2FFunctions%2F-819869118"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":compass-permissions/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="values.html"><span class="token function">values</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="index.html">LocationAccuracy</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Returns an array containing the constants of this enum type, in the order they're declared.</p></div></div></div>
                 </div>
               </div>
             </div>
