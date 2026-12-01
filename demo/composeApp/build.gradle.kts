@@ -18,8 +18,12 @@ kotlin {
         .findByType(KotlinMultiplatformAndroidLibraryTarget::class.java)
         ?.apply {
             namespace = "dev.jordond.compass.demo"
-            compileSdk = libs.versions.sdk.compile.get().toInt()
-            minSdk = libs.versions.sdk.min.get().toInt()
+            compileSdk {
+                version = release(libs.versions.sdk.compile.get().toInt()) {
+                    minorApiLevel = libs.versions.demo.sdk.compile.minor.get().toInt()
+                }
+            }
+            minSdk = libs.versions.demo.sdk.min.get().toInt()
             compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
         }
 

@@ -5,11 +5,15 @@ plugins {
 
 android {
     namespace = "dev.jordond.compass.demo.android"
-    compileSdk = libs.versions.sdk.compile.get().toInt()
+    compileSdk {
+        version = release(libs.versions.sdk.compile.get().toInt()) {
+            minorApiLevel = libs.versions.demo.sdk.compile.minor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "dev.jordond.compass.demo"
-        minSdk = libs.versions.sdk.min.get().toInt()
+        minSdk = libs.versions.demo.sdk.min.get().toInt()
         targetSdk = libs.versions.sdk.target.get().toInt()
         versionCode = 1
         versionName = "1.0"
