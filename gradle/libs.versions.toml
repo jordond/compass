@@ -8,7 +8,7 @@ demo-sdk-min = "24"
 jvmTarget = "17"
 
 agp = "9.5.3"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 kotlinx-atomicfu = "0.33.0"
