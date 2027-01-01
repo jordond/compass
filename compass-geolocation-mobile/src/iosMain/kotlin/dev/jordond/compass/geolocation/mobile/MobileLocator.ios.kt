@@ -91,7 +91,10 @@ internal class IosLocator(
         if (locationDelegate.isTracking) return locationUpdates
 
         lastEmittedAtMillis.value = NOT_EMITTED_YET
-        locationDelegate.trackLocation(request.priority.toIosPriority)
+        locationDelegate.trackLocation(
+            accuracy = request.priority.toIosPriority,
+            backgroundMode = request.enableBackgroundMode,
+        )
 
         return locationUpdates
     }

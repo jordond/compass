@@ -131,9 +131,12 @@ public final class dev/jordond/compass/geolocation/GeolocatorResult$Success : de
 
 public final class dev/jordond/compass/geolocation/LocationRequest {
 	public fun <init> ()V
-	public fun <init> (Ldev/jordond/compass/Priority;JJZ)V
+	public synthetic fun <init> (Ldev/jordond/compass/Priority;JJZ)V
 	public synthetic fun <init> (Ldev/jordond/compass/Priority;JJZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ldev/jordond/compass/Priority;JJZZ)V
+	public synthetic fun <init> (Ldev/jordond/compass/Priority;JJZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnableBackgroundMode ()Z
 	public final fun getIgnoreAvailableCheck ()Z
 	public final fun getInterval ()J
 	public final fun getMaximumAge ()J
