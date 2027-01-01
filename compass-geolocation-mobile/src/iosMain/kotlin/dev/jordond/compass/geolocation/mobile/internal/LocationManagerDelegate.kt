@@ -87,11 +87,22 @@ internal class LocationManagerDelegate : NSObject(), CLLocationManagerDelegatePr
     /**
      * Start tracking at the given [accuracy], suspending until the first update arrives.
      *
-     * @throws GeolocationException If CoreLocation reports an error, or if tracking is stopped
-     * before the first update arrives.
+     * With [backgroundMode] the updates carry on while the app is in the background.
+     *
+     * @throws GeolocationException If CoreLocation reports an error, if tracking is stopped before
+     * the first update arrives, or if [backgroundMode] is requested by an app that does not declare
+     * the `location` background mode.
      */
-    suspend fun trackLocation(accuracy: CLLocationAccuracy) {
+    suspend fun trackLocation(accuracy: CLLocationAccuracy, backgroundMode: Boolean) {
         if (isTracking) return
+
+        // CoreLocation raises an Objective-C exception when background updates are allowed without
+        // the declaration. Kotlin cannot catch that, so it has to be ruled out up front.
+        if (backgroundMode && !declaresLocationBackgroundMode()) {
+            throw GeolocationException(
+                "Background tracking requires `location` in UIBackgroundModes in Info.plist",
+            )
+        }
 
         suspendCancellableCoroutine { continuation ->
             val waiter: TrackingWaiter = { error ->
@@ -116,6 +127,13 @@ internal class LocationManagerDelegate : NSObject(), CLLocationManagerDelegatePr
                     trackingWaiter = waiter
                     val manager = requireTrackingManager()
                     manager.desiredAccuracy = accuracy
+
+                    // The manager outlives a tracking session, so both are always written.
+                    // Otherwise a foreground session would inherit them from a background one.
+                    // Pausing is turned off because CoreLocation does not resume by itself, which
+                    // in the background means the updates stop until the app is opened again.
+                    manager.allowsBackgroundLocationUpdates = backgroundMode
+                    manager.pausesLocationUpdatesAutomatically = !backgroundMode
                     manager.startUpdatingLocation()
                     _isTracking.value = true
                 }

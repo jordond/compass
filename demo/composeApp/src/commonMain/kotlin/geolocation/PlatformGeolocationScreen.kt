@@ -64,6 +64,7 @@ class PlatformGeolocationScreen : Screen {
                 startTracking = model::startTracking,
                 stopTracking = model::stopTracking,
                 getLastLocation = model::getLastLocation,
+                setBackgroundMode = model::setBackgroundMode,
                 modifier = Modifier.padding(innerPadding),
             )
         }

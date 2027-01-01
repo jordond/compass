@@ -48,7 +48,16 @@ class GeolocationModel(private val geolocator: Geolocator) : StateScreenModel<St
     fun startTracking() {
         if (state.value.busy) return
 
-        geolocator.track(LocationRequest(priority = Priority.HighAccuracy))
+        geolocator.track(
+            LocationRequest(
+                priority = Priority.HighAccuracy,
+                enableBackgroundMode = state.value.backgroundMode,
+            ),
+        )
+    }
+
+    fun setBackgroundMode(enabled: Boolean) {
+        updateState { it.copy(backgroundMode = enabled) }
     }
 
     fun stopTracking() {
@@ -63,6 +72,7 @@ class GeolocationModel(private val geolocator: Geolocator) : StateScreenModel<St
         val locationServiceAvailable: Boolean = false,
         val trackingLocation: TrackingStatus = TrackingStatus.Idle,
         val lastLocation: GeolocatorResult? = null,
+        val backgroundMode: Boolean = false,
     ) {
 
         val tracking = trackingLocation.isActive

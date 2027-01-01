@@ -137,7 +137,7 @@ Now you can follow the steps in [geolocator.md](geolocator.md "mention")
 
 ## Request options
 
-`LocationRequest` carries more than the priority. Two of its options behave in ways worth knowing about on mobile.
+`LocationRequest` carries more than the priority. Some of its options behave in ways worth knowing about on mobile.
 
 ### `interval`
 
@@ -153,7 +153,7 @@ geolocator.track(LocationRequest(interval = 1_000))
 ```
 
 {% hint style="warning" %}
-Tracking again while tracking is already running applies the new `interval` but keeps the original `priority`. Call `stopTracking()` first if you need to change the priority.
+Calling `track` on a `MobileLocator` that is already tracking applies the new `interval` but, on iOS, keeps the original `priority` and `enableBackgroundMode`. A `Geolocator` that is already tracking ignores the new request entirely. Call `stopTracking()` first if you need to change them.
 {% endhint %}
 
 ### `maximumAge`
@@ -166,3 +166,40 @@ Set it and `current()` will hand back the last known location when that location
 // Reuse a fix from the last minute, otherwise go and get one
 geolocator.current(LocationRequest(maximumAge = 60_000))
 ```
+
+### `enableBackgroundMode`
+
+Whether tracking carries on while the app is in the background. It defaults to `false`, only affects tracking, and only does something on iOS. See below.
+
+## Background tracking
+
+### iOS
+
+Declare the `location` background mode in your `info.plist`, next to the usage description from [android-ios.md](../setup/android-ios.md "mention"):
+
+```xml
+<key>UIBackgroundModes</key>
+<array>
+    <string>location</string>
+</array>
+```
+
+Then ask for it when you start tracking:
+
+```kotlin
+geolocator.track(LocationRequest(enableBackgroundMode = true))
+```
+
+Without the `info.plist` entry tracking fails with `TrackingStatus.Error`, rather than quietly stopping once the app leaves the foreground.
+
+The "While Using the App" permission that Compass requests is enough, as long as tracking starts while the app is in the foreground. iOS shows the user its location indicator while your app is reading their location in the background.
+
+Compass also turns off `pausesLocationUpdatesAutomatically` for these sessions. That keeps updates coming when the user stands still, but it uses more battery, so pick the lowest `priority` that works for you and call `stopTracking()` when you are done.
+
+{% hint style="warning" %}
+Tracking ends when the app is terminated. Compass does not relaunch your app to deliver locations.
+{% endhint %}
+
+### Android
+
+`enableBackgroundMode` is ignored on Android. Tracking in the background there needs a [foreground service](https://developer.android.com/develop/background-work/services/fgs/service-types#location) of type `location`, with a notification that belongs to your app, so Compass leaves the service to you. Request the location permission while your app is visible, start the service, and use the `Geolocator` from inside it as usual.

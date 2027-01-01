@@ -22,6 +22,7 @@ actual class BrowserGeolocationScreen actual constructor() : Screen {
             state = state,
             currentLocation = model::currentLocation,
             getLastLocation = model::getLastLocation,
+            setBackgroundMode = model::setBackgroundMode,
             startTracking = model::startTracking,
             stopTracking = model::stopTracking,
         )
